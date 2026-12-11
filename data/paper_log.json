@@ -7647,5 +7647,67 @@
     "summary": "GUI agents can formulate a correct immediate plan in their reasoning yet emit an action that fails to execute it, creating an execution gap. This recurring mismatch undermines reliable task completion, as a single execution error can derail a multi-step workflow. In outcome-supervised reinforcement learning, broadcasting a negative response-level advantage across all generated tokens risks penalizing valid planning together with erroneous execution. To address this credit-assignment conflict, we introduce PACT (Plan-Action Consistency Training), a training framework that combines reference-aligned plan protection and plan-aligned action repair without altering the original scalar action reward. Using annotated reference actions to identify execution gaps, PACT protects the verified plan by masking negative policy-gradient contributions across its token span. Keeping the generated reasoning unchanged as context, it then favors the reference action over the emitted erroneous action through a preference surrogate with stop-gradient pair weights. Compared with the outcome-only baseline, PACT raises AndroidWorld task success from 60.34% to 68.97% (+8.63 pp), while improving rule-based plan-action consistency on AndroidControl High from 83.71% to 89.74% (+6.03 pp). Adapting PACT to desktop agents also improves task success from 40.92% to 44.17% (+3.25 pp) on the full 369-task OSWorld benchmark. Together, these results establish PACT as an effective credit-assignment framework for bridging execution gaps and improving task completion across mobile and desktop GUI environments.",
     "github": null,
     "review_saved": false
+  },
+  {
+    "message_id": "1580977596743811204",
+    "channel_id": "1537332348238962812",
+    "date": "2026-12-11",
+    "keyword": "VLM OCR",
+    "title": "Learning Variable Length Visual Tokens for Efficient Vision Language Models",
+    "authors": [
+      "Yusen Peng",
+      "Valentin Hofmann",
+      "Yuki M Asano",
+      "Sachin Kumar"
+    ],
+    "link": "https://huggingface.co/papers/2612.06803",
+    "arxiv_id": "2612.06803",
+    "published": "2026-12-04",
+    "summary": "Image tokens account for much of the compute cost of vision language models (VLMs), particularly at high resolution. Prior research has sought to reduce this cost by pruning tokens deemed redundant or uninformative, primarily through training-free approaches focusing on general visual understanding tasks. In this work, we show that these approaches incur substantial accuracy losses on text-rich images, where they are outperformed by a simple finetuning strategy that pools consecutive fixed-size groups of image tokens. However, fixed pooling is fundamentally limited in that it compresses all regions uniformly, despite differences in the amount of information they might contain. We introduce VLVLM, a training-based approach that dynamically chunks image tokens using a lightweight boundary predictor. At 4x compression (i.e., using only 25% of the original image tokens), VLVLM retains 89% of the uncompressed models' performance on text-heavy visual benchmarks and outperforms both fixed pooling (87%) and training-free compression (82%), while preserving 99% performance on general tasks. Notably, the advantage persists under a more aggressive 8x compression: we obtain 85% retention compared with 81% for fixed pooling. These gains hold across VLM families, image encoders, and language model sizes (up to 14B). Further analyses show that the learned boundaries are semantically meaningful, aligning closely with text-rich regions. Code: https://github.com/skai-research/VLVLM. Website: https://yusen-peng.github.io/VLVLM-website.",
+    "github": "https://github.com/Yusen-Peng/VLVLM",
+    "review_saved": false
+  },
+  {
+    "message_id": "1580977601571197072",
+    "channel_id": "1537332348238962812",
+    "date": "2026-12-11",
+    "keyword": "GUI grounding",
+    "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+    "authors": [
+      "Yoonsik Park",
+      "Doohyuk Jang",
+      "Hyun Ryu",
+      "Eunho Yang",
+      "Joonhyung Park"
+    ],
+    "link": "https://huggingface.co/papers/2612.11116",
+    "arxiv_id": "2612.11116",
+    "published": "2026-12-08",
+    "summary": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click. However, existing grounding benchmarks focus on target localization and test refusal only when the target is missing, not when it is visible but blocked by a dialog or disabled. We introduce ClickWise, a benchmark of 3,473 instruction-screenshot pairs from 97 real applications, to evaluate grounding on actionability: a model should click a target if it is visible, reachable, and enabled in the current UI state, and refuse otherwise. Beyond refusal, ClickWise tests whether the model can recover actionability, for example by closing the dialog. Among 15 models, the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones. Yet the same models reject many of their own clicks on these targets when asked to judge them. Training-free Ground-then-Judge exploits this grounding-judgment gap, raising the average of click accuracy and mean refusal rate from 56.1 to 75.7 across all 15 models. These findings highlight the need to evaluate actionability in GUI grounding and show that models' own judgments can improve decisions to click or refuse. The benchmark and code are available at https://yoonsik-park.github.io/clickwise.",
+    "github": "https://github.com/yoonsik-park/clickwise",
+    "review_saved": false
+  },
+  {
+    "message_id": "1580977602888474755",
+    "channel_id": "1537332348238962812",
+    "date": "2026-12-11",
+    "keyword": "GUI agent",
+    "title": "PACT: Plan-Action Consistency Training by Preserving Correct Plans and Repairing Actions in GUI Agents",
+    "authors": [
+      "Zhuohan Cai",
+      "Zhangxuan Gu",
+      "Runze Li",
+      "Beitong Zhou",
+      "Ming Wen",
+      "Hongbo Yu",
+      "Shuheng Shen",
+      "Changhua Meng"
+    ],
+    "link": "https://huggingface.co/papers/2611.22591",
+    "arxiv_id": "2611.22591",
+    "published": "2026-11-23",
+    "summary": "GUI agents can formulate a correct immediate plan in their reasoning yet emit an action that fails to execute it, creating an execution gap. This recurring mismatch undermines reliable task completion, as a single execution error can derail a multi-step workflow. In outcome-supervised reinforcement learning, broadcasting a negative response-level advantage across all generated tokens risks penalizing valid planning together with erroneous execution. To address this credit-assignment conflict, we introduce PACT (Plan-Action Consistency Training), a training framework that combines reference-aligned plan protection and plan-aligned action repair without altering the original scalar action reward. Using annotated reference actions to identify execution gaps, PACT protects the verified plan by masking negative policy-gradient contributions across its token span. Keeping the generated reasoning unchanged as context, it then favors the reference action over the emitted erroneous action through a preference surrogate with stop-gradient pair weights. Compared with the outcome-only baseline, PACT raises AndroidWorld task success from 60.34% to 68.97% (+8.63 pp), while improving rule-based plan-action consistency on AndroidControl High from 83.71% to 89.74% (+6.03 pp). Adapting PACT to desktop agents also improves task success from 40.92% to 44.17% (+3.25 pp) on the full 369-task OSWorld benchmark. Together, these results establish PACT as an effective credit-assignment framework for bridging execution gaps and improving task completion across mobile and desktop GUI environments.",
+    "github": null,
+    "review_saved": false
   }
 ]
